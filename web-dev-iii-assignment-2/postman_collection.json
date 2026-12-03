@@ -1,0 +1,190 @@
+{
+  "info": {
+    "name": "Student Management REST API",
+    "_postman_id": "c1f7b58e-8a21-4f18-b2a6-218768fa5cf2",
+    "description": "Postman Collection for Web Dev III Lab Assignment 2 - Student Management REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["students"]
+        },
+        "description": "Fetch all student records (200 OK)"
+      },
+      "response": []
+    },
+    {
+      "name": "2. GET Student by ID (Success)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/students/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["students", "1"]
+        },
+        "description": "Fetch student with ID 1 (200 OK)"
+      },
+      "response": []
+    },
+    {
+      "name": "3. GET Student by ID (Not Found)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/students/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["students", "999"]
+        },
+        "description": "Attempt to fetch non-existent student (404 Not Found)"
+      },
+      "response": []
+    },
+    {
+      "name": "4. POST Create New Student (Success)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Neha Sharma\",\n  \"course\": \"MCA\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["students"]
+        },
+        "description": "Create a new student record (201 Created)"
+      },
+      "response": []
+    },
+    {
+      "name": "5. POST Create Student (Bad Request - Missing Fields)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Incomplete Record\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/students",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["students"]
+        },
+        "description": "Create student with missing required field 'course' (400 Bad Request)"
+      },
+      "response": []
+    },
+    {
+      "name": "6. PUT Update Student (Success)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"course\": \"MBA\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/students/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["students", "1"]
+        },
+        "description": "Update existing student's course (200 OK)"
+      },
+      "response": []
+    },
+    {
+      "name": "7. PUT Update Student (Not Found)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Non-existent\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/students/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["students", "999"]
+        },
+        "description": "Attempt to update student that does not exist (404 Not Found)"
+      },
+      "response": []
+    },
+    {
+      "name": "8. DELETE Student (Success)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/students/3",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["students", "3"]
+        },
+        "description": "Delete student by ID (200 OK)"
+      },
+      "response": []
+    },
+    {
+      "name": "9. DELETE Student (Not Found)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/students/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["students", "999"]
+        },
+        "description": "Attempt to delete student that does not exist (404 Not Found)"
+      },
+      "response": []
+    }
+  ]
+}
